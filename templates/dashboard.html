@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - PLRS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Student Dashboard</h1>
+    <p class="subtitle">Welcome, {{ username }}</p>
+
+    <div class="dashboard-grid">
+
+        <div class="dash-card">
+            <h3>Generate Recommendation</h3>
+            <p>Upload your marks memo and get personalized learning suggestions.</p>
+            <a href="/recommend" class="dash-btn">Start</a>
+        </div>
+
+        <div class="dash-card">
+            <h3>Total Recommendations</h3>
+            <p>{{ total_recommendations }}</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>Latest Learning Level</h3>
+            <p>{{ latest_level }}</p>
+        </div>
+
+        <div class="dash-card">
+            <h3>Recent Interest</h3>
+            <p>{{ latest_interest }}</p>
+        </div>
+
+    </div>
+
+    <h2>Recent Recommendations</h2>
+
+    {% if history %}
+        <table>
+            <tr>
+                <th>Level</th>
+                <th>Interest</th>
+                <th>Goal</th>
+                <th>Roadmap</th>
+            </tr>
+
+            {% for item in history %}
+            <tr>
+                <td>{{ item.learning_level }}</td>
+                <td>{{ item.interest }}</td>
+                <td>{{ item.goal }}</td>
+                <td>{{ item.roadmap }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No recommendations yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="/logout" class="logout-btn">Logout</a>
+
+</div>
+
+</body>
+</html>
